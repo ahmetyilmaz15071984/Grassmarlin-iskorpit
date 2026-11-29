@@ -1,0 +1,62 @@
+name: GrassMarlin APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v5
+
+      - name: Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK lisansları
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then yes | "$SDKM" --licenses > /dev/null || true; fi
+
+      - name: APK derle
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Hata özeti
+        if: failure()
+        run: |
+          if [ -f build.log ]; then
+            MSG=$(grep -E "What went wrong|error:|Error|FAILURE|Exception|Could not|> " build.log | head -n 40 | sed -e 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Gradle hatası::${MSG}"
+          else
+            echo "::error title=Derleme başlamadı::build.log yok — hata kurulum adımında."
+          fi
+
+      - name: APK adını düzenle
+        run: cp app/build/outputs/apk/release/app-release.apk Iskorpit-GrassMarlin.apk
+
+      - name: APK'yı yükle (Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Iskorpit-GrassMarlin-apk
+          path: Iskorpit-GrassMarlin.apk
+
+      - name: Releases'a koy (telefondan kolay indirme)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: İskorpit GrassMarlin v1.0.${{ github.run_number }}
+          body: "İskorpit GrassMarlin APK — indir, telefonuna kur. GRASSMARLIN 3.2.1 yol arkadaşı: pasif PCAP haritası + terminal komutları."
+          files: Iskorpit-GrassMarlin.apk
+          make_latest: true

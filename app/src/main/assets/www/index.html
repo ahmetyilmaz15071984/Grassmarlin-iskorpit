@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>İskorpit GrassMarlin</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="shade"></div>
+
+  <div id="boot"><pre id="bootlog"></pre><div class="boot-skip">dokun → geç</div></div>
+
+  <header class="top">
+    <button id="backBtn" class="icon-btn" hidden aria-label="Geri"></button>
+    <div class="brand">
+      <span class="glitch" data-t="GrassMarlin">GrassMarlin</span>
+      <small id="crumb">iskorpit@grassmarlin:~$</small>
+    </div>
+    <button id="termuxBtn" class="icon-btn" aria-label="Termux'u aç"></button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs">
+    <button data-tab="map" class="on"><i data-ico="map"></i><span>Harita</span></button>
+    <button data-tab="cmds"><i data-ico="list"></i><span>Komutlar</span></button>
+    <button data-tab="term"><i data-ico="term"></i><span>Terminal</span></button>
+    <button data-tab="guide"><i data-ico="book"></i><span>Rehber</span></button>
+    <button data-tab="settings"><i data-ico="gear"></i><span>Ayarlar</span></button>
+  </nav>
+
+  <input type="file" id="pcapFile" accept=".pcap,.pcapng,.cap,.dmp,application/vnd.tcpdump.pcap,application/octet-stream" hidden>
+  <div id="toast"></div>
+
+  <script src="gmdata.js"></script>
+  <script src="pcap.js"></script>
+  <script src="graph.js"></script>
+  <script src="demo.js"></script>
+  <script src="cmds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.iskorpit.grassmarlin'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.iskorpit.grassmarlin"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Sabit imza: her yeni sürüm eskisinin üzerine kurulabilsin diye.
+    signingConfigs {
+        gm {
+            storeFile file('grassmarlin.keystore')
+            storePassword 'grassmarlin'
+            keyAlias 'grassmarlin'
+            keyPassword 'grassmarlin'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.gm
+        }
+        debug {
+            signingConfig signingConfigs.gm
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">İskorpit GrassMarlin</string>
+    <color name="gm_black">#000000</color>
+    <color name="gm_teal">#00E5C3</color>
+    <style name="GmTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/gm_black</item>
+        <item name="android:statusBarColor">@color/gm_black</item>
+        <item name="android:navigationBarColor">@color/gm_black</item>
+        <item name="android:colorAccent">@color/gm_teal</item>
+        <item name="android:colorPrimary">@color/gm_black</item>
+        <item name="android:colorPrimaryDark">@color/gm_black</item>
+    </style>
+</resources>
